@@ -84,6 +84,12 @@ const NAV_ITEMS = [
     icon: PerformanceIcon,
   },
   {
+    label: 'Recruitment',
+    listPath: '/recruitment',
+    formPath: '/registrations/job-requisition',
+    icon: RecruitmentIcon,
+  },
+  {
     label: 'Users',
     listPath: '/userData',
     formPath: '/registrations/user',
@@ -597,6 +603,7 @@ function getPageTitle(pathname) {
   if (pathname === '/assets') return 'Asset Inventory';
   if (pathname === '/documents') return 'Document Repository';
   if (pathname === '/performance-reviews') return 'Performance Reviews & Appraisals';
+  if (pathname === '/recruitment') return 'Recruitment & Talent Pipeline';
   if (pathname === '/userData') return 'User Data Directory';
   if (pathname === '/role-assignment') return 'Role Management';
   if (pathname === '/clients') return 'Client Directory';
@@ -749,6 +756,15 @@ function ChevronIcon({ className = '' }) {
   return (
     <svg viewBox="0 0 20 20" width="16" height="16" fill="none" className={className} aria-hidden="true">
       <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function RecruitmentIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+      <rect x="3" y="6" width="14" height="11" rx="2" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3h3A1.5 1.5 0 0 1 13 4.5V6" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   );
 }
