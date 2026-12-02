@@ -84,6 +84,12 @@ const NAV_ITEMS = [
     icon: PerformanceIcon,
   },
   {
+    label: 'Training (LMS)',
+    listPath: '/training',
+    formPath: '/registrations/training-course',
+    icon: TrainingIcon,
+  },
+  {
     label: 'Users',
     listPath: '/userData',
     formPath: '/registrations/user',
@@ -597,6 +603,7 @@ function getPageTitle(pathname) {
   if (pathname === '/assets') return 'Asset Inventory';
   if (pathname === '/documents') return 'Document Repository';
   if (pathname === '/performance-reviews') return 'Performance Reviews & Appraisals';
+  if (pathname === '/training') return 'Training & Learning (LMS)';
   if (pathname === '/userData') return 'User Data Directory';
   if (pathname === '/role-assignment') return 'Role Management';
   if (pathname === '/clients') return 'Client Directory';
@@ -749,6 +756,15 @@ function ChevronIcon({ className = '' }) {
   return (
     <svg viewBox="0 0 20 20" width="16" height="16" fill="none" className={className} aria-hidden="true">
       <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function TrainingIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+      <path d="M2.5 7.5L10 4l7.5 3.5L10 11 2.5 7.5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M5.5 9.5v4c0 1.4 2 2.5 4.5 2.5s4.5-1.1 4.5-2.5v-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
