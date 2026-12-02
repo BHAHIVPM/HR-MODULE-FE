@@ -25,6 +25,7 @@ import DocumentManagementPage from '../features/document/pages/DocumentManagemen
 import PerformanceReviewPage from '../features/performance/pages/PerformanceReviewPage';
 import RoleAssignmentPage from '../features/role-assignment/pages/RoleAssignmentPage';
 import MenuManagementPage from '../features/menu/pages/MenuManagementPage';
+import ExpenseManagementPage from '../features/expense/pages/ExpenseManagementPage';
 
 import ServerDownModal from '../components/common/ServerDownModal/ServerDownModal';
 
@@ -56,6 +57,7 @@ function AppRoutes() {
                 <Route path="/assets" element={<AssetManagementPage />} />
                 <Route path="/documents" element={<DocumentManagementPage />} />
                 <Route path="/performance-reviews" element={<PerformanceReviewPage />} />
+                <Route path="/expenses" element={<ExpenseManagementPage />} />
                 <Route path="/userData" element={<UserManagementPage />} />
                 <Route path="/role-assignment" element={<RoleAssignmentPage />} />
                 <Route path="/menu-management" element={<MenuManagementPage />} />

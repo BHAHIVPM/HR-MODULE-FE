@@ -84,6 +84,12 @@ const NAV_ITEMS = [
     icon: PerformanceIcon,
   },
   {
+    label: 'Expenses',
+    listPath: '/expenses',
+    formPath: '/registrations/expense-claim',
+    icon: ExpenseIcon,
+  },
+  {
     label: 'Users',
     listPath: '/userData',
     formPath: '/registrations/user',
@@ -597,6 +603,7 @@ function getPageTitle(pathname) {
   if (pathname === '/assets') return 'Asset Inventory';
   if (pathname === '/documents') return 'Document Repository';
   if (pathname === '/performance-reviews') return 'Performance Reviews & Appraisals';
+  if (pathname === '/expenses') return 'Expense Claims & Reimbursements';
   if (pathname === '/userData') return 'User Data Directory';
   if (pathname === '/role-assignment') return 'Role Management';
   if (pathname === '/clients') return 'Client Directory';
@@ -749,6 +756,15 @@ function ChevronIcon({ className = '' }) {
   return (
     <svg viewBox="0 0 20 20" width="16" height="16" fill="none" className={className} aria-hidden="true">
       <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ExpenseIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+      <path d="M5 3h10v14l-2.5-1.5L10 17l-2.5-1.5L5 17V3z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M8 7.5h4M8 10.5h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }

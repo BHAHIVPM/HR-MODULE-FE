@@ -1,0 +1,28 @@
+.emp-lookup-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.emp-lookup-select,
+.emp-lookup-input {
+  padding: 8px 12px;
+  border: 1px solid var(--border-default, #cbd5e1);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  background: var(--surface-card, #ffffff);
+  color: var(--text-primary, #1e293b);
+}
+
+.emp-lookup-select {
+  min-width: 220px;
+}
+
+.emp-lookup-input {
+  width: 130px;
+}
+
+.emp-lookup-btn {
+  white-space: nowrap;
+}
