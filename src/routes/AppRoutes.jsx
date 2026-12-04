@@ -29,6 +29,7 @@ import RecruitmentPage from '../features/recruitment/pages/RecruitmentPage';
 import ExpenseManagementPage from '../features/expense/pages/ExpenseManagementPage';
 import TrainingPage from '../features/training/pages/TrainingPage';
 import BenefitsPage from '../features/benefits/pages/BenefitsPage';
+import ExitManagementPage from '../features/exit/pages/ExitManagementPage';
 
 import ServerDownModal from '../components/common/ServerDownModal/ServerDownModal';
 
@@ -64,6 +65,7 @@ function AppRoutes() {
                 <Route path="/expenses" element={<ExpenseManagementPage />} />
                 <Route path="/training" element={<TrainingPage />} />
                 <Route path="/benefits" element={<BenefitsPage />} />
+                <Route path="/exit" element={<ExitManagementPage />} />
                 <Route path="/userData" element={<UserManagementPage />} />
                 <Route path="/role-assignment" element={<RoleAssignmentPage />} />
                 <Route path="/menu-management" element={<MenuManagementPage />} />
