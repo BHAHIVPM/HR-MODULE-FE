@@ -18,6 +18,7 @@ import shiftService from '../../shift/services/shiftService';
 import jobRequisitionService from '../../recruitment/services/jobRequisitionService';
 import candidateService from '../../recruitment/services/candidateService';
 import expenseService from '../../expense/services/expenseService';
+import trainingService from '../../training/services/trainingService';
 import { DEFAULT_ROLE_CATEGORIES } from '../../../utils/roleCategoryUtils';
 
 /** Today's date in the yyyy-MM-dd format used by the date inputs. */
@@ -1347,6 +1348,122 @@ export const MODULE_REGISTRATIONS = {
     }),
     save: (payload) => expenseService.submit(payload),
   },
+
+  'training-course': {
+    key: 'training-course',
+    label: 'Training Course',
+    listPath: '/training',
+    listTab: 'courses',
+    listTitle: 'Course Catalog',
+    pageTitle: 'Training Course Registration',
+    title: 'Add Training Course',
+    subtitle: 'Create a new course in the corporate learning catalog.',
+    submitLabel: 'Save Course',
+    successMessage: 'Training course saved.',
+    fields: [
+      {
+        name: 'courseName',
+        label: 'Course Name',
+        type: 'text',
+        required: true,
+        placeholder: 'e.g. Cloud Security Fundamentals',
+        colSpan: 2,
+      },
+      {
+        name: 'instructor',
+        label: 'Instructor',
+        type: 'text',
+        placeholder: 'Instructor name',
+      },
+      {
+        name: 'durationHours',
+        label: 'Duration (Hours)',
+        type: 'number',
+        min: 0,
+        defaultValue: 4,
+      },
+      {
+        name: 'description',
+        label: 'Description',
+        type: 'textarea',
+        rows: 3,
+        colSpan: 2,
+      },
+    ],
+    transform: (values) => ({
+      ...values,
+      durationHours: values.durationHours ? toInt(values.durationHours) : 0,
+    }),
+    save: (payload) => trainingService.saveCourse(payload),
+  },
+
+  'course-enrollment': {
+    key: 'course-enrollment',
+    label: 'Course Enrollment',
+    listPath: '/training',
+    listTab: 'enrollments',
+    listTitle: 'Employee Enrollments',
+    pageTitle: 'Course Assignment',
+    title: 'Assign Training Course',
+    subtitle: 'Enroll an employee in a training course.',
+    submitLabel: 'Assign Course',
+    successMessage: 'Course assigned to employee.',
+    lookups: ['courses'],
+    fields: [
+      {
+        name: 'courseId',
+        label: 'Training Course',
+        type: 'select',
+        required: true,
+        placeholder: 'Select Course',
+        options: ({ courses = [] }) =>
+          courses.map((course) => ({
+            value: String(course.courseId),
+            label: `${course.courseName}${course.instructor ? ` (${course.instructor})` : ''}`,
+          })),
+      },
+      {
+        name: 'employeeId',
+        label: 'Employee ID',
+        type: 'number',
+        required: true,
+        min: 1,
+        placeholder: 'Employee ID',
+      },
+      {
+        name: 'employeeEmail',
+        label: 'Employee Email',
+        type: 'email',
+        placeholder: 'employee@company.com',
+      },
+      {
+        name: 'dueDate',
+        label: 'Due Date',
+        type: 'date',
+      },
+      {
+        name: 'status',
+        label: 'Status',
+        type: 'select',
+        required: true,
+        defaultValue: 'ASSIGNED',
+        colSpan: 2,
+        options: [
+          { value: 'ASSIGNED', label: 'ASSIGNED' },
+          { value: 'IN_PROGRESS', label: 'IN_PROGRESS' },
+          { value: 'COMPLETED', label: 'COMPLETED' },
+          { value: 'OVERDUE', label: 'OVERDUE' },
+        ],
+      },
+    ],
+    transform: (values) => ({
+      ...values,
+      courseId: toInt(values.courseId),
+      employeeId: toInt(values.employeeId),
+      dueDate: values.dueDate || null,
+    }),
+    save: (payload) => trainingService.assignCourse(payload),
+  },
 };
 
 /**
@@ -1360,6 +1477,7 @@ export const REGISTRATION_LOOKUPS = {
   mainGroups: () => mainGroupService.getAll(),
   subGroups: () => subGroupService.getAll(),
   jobs: () => jobRequisitionService.findAll(),
+  courses: () => trainingService.findAllCourses(),
 };
 
 /**
@@ -1390,6 +1508,8 @@ export const REGISTRATION_ROUTES = {
   'job-requisition': '/registrations/job-requisition',
   candidate: '/registrations/candidate',
   'expense-claim': '/registrations/expense-claim',
+  'training-course': '/registrations/training-course',
+  'course-enrollment': '/registrations/course-enrollment',
 };
 
 /**
@@ -1421,6 +1541,9 @@ export const MODULE_ADD_PATHS = {
   '/recruitment?tab=jobs': REGISTRATION_ROUTES['job-requisition'],
   '/recruitment?tab=candidates': REGISTRATION_ROUTES.candidate,
   '/expenses': REGISTRATION_ROUTES['expense-claim'],
+  '/training': REGISTRATION_ROUTES['training-course'],
+  '/training?tab=courses': REGISTRATION_ROUTES['training-course'],
+  '/training?tab=enrollments': REGISTRATION_ROUTES['course-enrollment'],
 };
 
 const normalizePath = (path) => {

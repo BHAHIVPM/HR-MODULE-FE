@@ -27,6 +27,7 @@ import RoleAssignmentPage from '../features/role-assignment/pages/RoleAssignment
 import MenuManagementPage from '../features/menu/pages/MenuManagementPage';
 import RecruitmentPage from '../features/recruitment/pages/RecruitmentPage';
 import ExpenseManagementPage from '../features/expense/pages/ExpenseManagementPage';
+import TrainingPage from '../features/training/pages/TrainingPage';
 
 import ServerDownModal from '../components/common/ServerDownModal/ServerDownModal';
 
@@ -60,6 +61,7 @@ function AppRoutes() {
                 <Route path="/performance-reviews" element={<PerformanceReviewPage />} />
                 <Route path="/recruitment" element={<RecruitmentPage />} />
                 <Route path="/expenses" element={<ExpenseManagementPage />} />
+                <Route path="/training" element={<TrainingPage />} />
                 <Route path="/userData" element={<UserManagementPage />} />
                 <Route path="/role-assignment" element={<RoleAssignmentPage />} />
                 <Route path="/menu-management" element={<MenuManagementPage />} />
