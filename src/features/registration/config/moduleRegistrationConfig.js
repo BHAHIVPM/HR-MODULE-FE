@@ -22,6 +22,7 @@ import trainingService from '../../training/services/trainingService';
 import benefitService from '../../benefits/services/benefitService';
 import exitService from '../../exit/services/exitService';
 import helpdeskService from '../../helpdesk/services/helpdeskService';
+import announcementService from '../../culture/services/announcementService';
 import { DEFAULT_ROLE_CATEGORIES } from '../../../utils/roleCategoryUtils';
 
 /** Today's date in the yyyy-MM-dd format used by the date inputs. */
@@ -1700,6 +1701,68 @@ export const MODULE_REGISTRATIONS = {
     }),
     save: (payload) => helpdeskService.createTicket(payload),
   },
+
+  announcement: {
+    key: 'announcement',
+    label: 'Announcement',
+    listPath: '/announcements',
+    listTitle: 'Announcements',
+    pageTitle: 'Company Announcement',
+    title: 'Broadcast Announcement',
+    subtitle: 'Publish a notice, policy update, recognition, or celebration.',
+    submitLabel: 'Broadcast Announcement',
+    successMessage: 'Announcement broadcasted.',
+    fields: [
+      {
+        name: 'title',
+        label: 'Title',
+        type: 'text',
+        required: true,
+        placeholder: 'e.g. Q4 Town Hall & Awards',
+        colSpan: 2,
+      },
+      {
+        name: 'messageType',
+        label: 'Message Type',
+        type: 'select',
+        required: true,
+        defaultValue: 'GENERAL_NOTICE',
+        options: [
+          { value: 'GENERAL_NOTICE', label: 'GENERAL_NOTICE' },
+          { value: 'POLICY_UPDATE', label: 'POLICY_UPDATE' },
+          { value: 'RECOGNITION', label: 'RECOGNITION' },
+          { value: 'EVENT_CELEBRATION', label: 'EVENT_CELEBRATION' },
+        ],
+      },
+      {
+        name: 'targetDepartment',
+        label: 'Target Department',
+        type: 'text',
+        defaultValue: 'ALL',
+        maxLength: 50,
+      },
+      {
+        name: 'authorEmail',
+        label: 'Author Email',
+        type: 'email',
+        placeholder: 'hr@company.com',
+      },
+      {
+        name: 'broadcastDate',
+        label: 'Broadcast Date',
+        type: 'date',
+        defaultValue: today(),
+      },
+      {
+        name: 'content',
+        label: 'Content',
+        type: 'textarea',
+        rows: 4,
+        colSpan: 2,
+      },
+    ],
+    save: (payload) => announcementService.broadcast(payload),
+  },
 };
 
 /**
@@ -1749,6 +1812,7 @@ export const REGISTRATION_ROUTES = {
   benefit: '/registrations/benefit',
   'exit-record': '/registrations/exit-record',
   'helpdesk-ticket': '/registrations/helpdesk-ticket',
+  announcement: '/registrations/announcement',
 };
 
 /**
@@ -1786,6 +1850,8 @@ export const MODULE_ADD_PATHS = {
   '/benefits': REGISTRATION_ROUTES.benefit,
   '/exit': REGISTRATION_ROUTES['exit-record'],
   '/helpdesk': REGISTRATION_ROUTES['helpdesk-ticket'],
+  '/announcements': REGISTRATION_ROUTES.announcement,
+  '/culture': REGISTRATION_ROUTES.announcement,
 };
 
 const normalizePath = (path) => {
