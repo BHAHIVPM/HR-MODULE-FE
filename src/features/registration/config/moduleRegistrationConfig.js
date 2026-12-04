@@ -19,6 +19,7 @@ import jobRequisitionService from '../../recruitment/services/jobRequisitionServ
 import candidateService from '../../recruitment/services/candidateService';
 import expenseService from '../../expense/services/expenseService';
 import trainingService from '../../training/services/trainingService';
+import benefitService from '../../benefits/services/benefitService';
 import { DEFAULT_ROLE_CATEGORIES } from '../../../utils/roleCategoryUtils';
 
 /** Today's date in the yyyy-MM-dd format used by the date inputs. */
@@ -1464,6 +1465,78 @@ export const MODULE_REGISTRATIONS = {
     }),
     save: (payload) => trainingService.assignCourse(payload),
   },
+
+  benefit: {
+    key: 'benefit',
+    label: 'Employee Benefit',
+    listPath: '/benefits',
+    listTitle: 'Benefits',
+    pageTitle: 'Benefit Enrollment',
+    title: 'Enroll in Employee Benefit',
+    subtitle: 'Enroll an employee into an insurance, retirement, or allowance plan.',
+    submitLabel: 'Enroll Benefit',
+    successMessage: 'Employee enrolled in benefit plan.',
+    fields: [
+      {
+        name: 'employeeId',
+        label: 'Employee ID',
+        type: 'number',
+        required: true,
+        min: 1,
+        placeholder: 'Employee ID',
+      },
+      {
+        name: 'employeeEmail',
+        label: 'Employee Email',
+        type: 'email',
+        placeholder: 'employee@company.com',
+      },
+      {
+        name: 'planType',
+        label: 'Plan Type',
+        type: 'select',
+        required: true,
+        defaultValue: 'HEALTH_INSURANCE',
+        options: [
+          { value: 'HEALTH_INSURANCE', label: 'HEALTH_INSURANCE' },
+          { value: 'LIFE_INSURANCE', label: 'LIFE_INSURANCE' },
+          { value: 'RETIREMENT_PF', label: 'RETIREMENT_PF' },
+          { value: 'GRATUITY', label: 'GRATUITY' },
+          { value: 'FLEXIBLE_ALLOWANCE', label: 'FLEXIBLE_ALLOWANCE' },
+        ],
+      },
+      {
+        name: 'planName',
+        label: 'Plan Name',
+        type: 'text',
+        required: true,
+        placeholder: 'e.g. Gold Family Medical Cover',
+      },
+      {
+        name: 'effectiveDate',
+        label: 'Effective Date',
+        type: 'date',
+        defaultValue: today(),
+      },
+      {
+        name: 'status',
+        label: 'Status',
+        type: 'select',
+        required: true,
+        defaultValue: 'ACTIVE',
+        options: [
+          { value: 'ACTIVE', label: 'ACTIVE' },
+          { value: 'PENDING', label: 'PENDING' },
+          { value: 'CANCELLED', label: 'CANCELLED' },
+        ],
+      },
+    ],
+    transform: (values) => ({
+      ...values,
+      employeeId: toInt(values.employeeId),
+    }),
+    save: (payload) => benefitService.enroll(payload),
+  },
 };
 
 /**
@@ -1510,6 +1583,7 @@ export const REGISTRATION_ROUTES = {
   'expense-claim': '/registrations/expense-claim',
   'training-course': '/registrations/training-course',
   'course-enrollment': '/registrations/course-enrollment',
+  benefit: '/registrations/benefit',
 };
 
 /**
@@ -1544,6 +1618,7 @@ export const MODULE_ADD_PATHS = {
   '/training': REGISTRATION_ROUTES['training-course'],
   '/training?tab=courses': REGISTRATION_ROUTES['training-course'],
   '/training?tab=enrollments': REGISTRATION_ROUTES['course-enrollment'],
+  '/benefits': REGISTRATION_ROUTES.benefit,
 };
 
 const normalizePath = (path) => {
