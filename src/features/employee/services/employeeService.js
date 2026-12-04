@@ -32,8 +32,8 @@ const employeeService = {
    * Find all employees (active and inactive)
    * GET /employee/all
    */
-  findAll: () => {
-    return axiosClient.get('/employee/all');
+  findAll: (config) => {
+    return axiosClient.get('/employee/all', config);
   },
 
   /**

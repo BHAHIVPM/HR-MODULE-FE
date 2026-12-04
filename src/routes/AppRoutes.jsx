@@ -25,6 +25,13 @@ import DocumentManagementPage from '../features/document/pages/DocumentManagemen
 import PerformanceReviewPage from '../features/performance/pages/PerformanceReviewPage';
 import RoleAssignmentPage from '../features/role-assignment/pages/RoleAssignmentPage';
 import MenuManagementPage from '../features/menu/pages/MenuManagementPage';
+import RecruitmentPage from '../features/recruitment/pages/RecruitmentPage';
+import ExpenseManagementPage from '../features/expense/pages/ExpenseManagementPage';
+import TrainingPage from '../features/training/pages/TrainingPage';
+import BenefitsPage from '../features/benefits/pages/BenefitsPage';
+import ExitManagementPage from '../features/exit/pages/ExitManagementPage';
+import HelpdeskPage from '../features/helpdesk/pages/HelpdeskPage';
+import AnnouncementsPage from '../features/culture/pages/AnnouncementsPage';
 
 import ServerDownModal from '../components/common/ServerDownModal/ServerDownModal';
 
@@ -56,6 +63,14 @@ function AppRoutes() {
                 <Route path="/assets" element={<AssetManagementPage />} />
                 <Route path="/documents" element={<DocumentManagementPage />} />
                 <Route path="/performance-reviews" element={<PerformanceReviewPage />} />
+                <Route path="/recruitment" element={<RecruitmentPage />} />
+                <Route path="/expenses" element={<ExpenseManagementPage />} />
+                <Route path="/training" element={<TrainingPage />} />
+                <Route path="/benefits" element={<BenefitsPage />} />
+                <Route path="/exit" element={<ExitManagementPage />} />
+                <Route path="/helpdesk" element={<HelpdeskPage />} />
+                <Route path="/announcements" element={<AnnouncementsPage />} />
+                <Route path="/culture" element={<AnnouncementsPage />} />
                 <Route path="/userData" element={<UserManagementPage />} />
                 <Route path="/role-assignment" element={<RoleAssignmentPage />} />
                 <Route path="/menu-management" element={<MenuManagementPage />} />

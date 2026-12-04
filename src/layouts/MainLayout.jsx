@@ -84,6 +84,48 @@ const NAV_ITEMS = [
     icon: PerformanceIcon,
   },
   {
+    label: 'Recruitment',
+    listPath: '/recruitment',
+    formPath: '/registrations/job-requisition',
+    icon: RecruitmentIcon,
+  },
+  {
+    label: 'Expenses',
+    listPath: '/expenses',
+    formPath: '/registrations/expense-claim',
+    icon: ExpenseIcon,
+  },
+  {
+    label: 'Training (LMS)',
+    listPath: '/training',
+    formPath: '/registrations/training-course',
+    icon: TrainingIcon,
+  },
+  {
+    label: 'Benefits',
+    listPath: '/benefits',
+    formPath: '/registrations/benefit',
+    icon: BenefitIcon,
+  },
+  {
+    label: 'Exit & Offboarding',
+    listPath: '/exit',
+    formPath: '/registrations/exit-record',
+    icon: ExitIcon,
+  },
+  {
+    label: 'HR Helpdesk',
+    listPath: '/helpdesk',
+    formPath: '/registrations/helpdesk-ticket',
+    icon: HelpdeskIcon,
+  },
+  {
+    label: 'Announcements',
+    listPath: '/announcements',
+    formPath: '/registrations/announcement',
+    icon: AnnouncementIcon,
+  },
+  {
     label: 'Users',
     listPath: '/userData',
     formPath: '/registrations/user',
@@ -597,6 +639,13 @@ function getPageTitle(pathname) {
   if (pathname === '/assets') return 'Asset Inventory';
   if (pathname === '/documents') return 'Document Repository';
   if (pathname === '/performance-reviews') return 'Performance Reviews & Appraisals';
+  if (pathname === '/recruitment') return 'Recruitment & Talent Pipeline';
+  if (pathname === '/expenses') return 'Expense Claims & Reimbursements';
+  if (pathname === '/training') return 'Training & Learning (LMS)';
+  if (pathname === '/benefits') return 'Employee Benefits & Perks';
+  if (pathname === '/exit') return 'Exit & Offboarding';
+  if (pathname === '/helpdesk') return 'HR Helpdesk & Support';
+  if (pathname === '/announcements' || pathname === '/culture') return 'Culture & Announcements';
   if (pathname === '/userData') return 'User Data Directory';
   if (pathname === '/role-assignment') return 'Role Management';
   if (pathname === '/clients') return 'Client Directory';
@@ -749,6 +798,68 @@ function ChevronIcon({ className = '' }) {
   return (
     <svg viewBox="0 0 20 20" width="16" height="16" fill="none" className={className} aria-hidden="true">
       <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function RecruitmentIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+      <rect x="3" y="6" width="14" height="11" rx="2" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3h3A1.5 1.5 0 0 1 13 4.5V6" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function ExpenseIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+      <path d="M5 3h10v14l-2.5-1.5L10 17l-2.5-1.5L5 17V3z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M8 7.5h4M8 10.5h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function TrainingIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+      <path d="M2.5 7.5L10 4l7.5 3.5L10 11 2.5 7.5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M5.5 9.5v4c0 1.4 2 2.5 4.5 2.5s4.5-1.1 4.5-2.5v-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function BenefitIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+      <path d="M10 16.5s-6-3.7-6-8.2A3.5 3.5 0 0 1 10 6a3.5 3.5 0 0 1 6 2.3c0 4.5-6 8.2-6 8.2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ExitIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+      <path d="M8 3.5H4.5A1.5 1.5 0 0 0 3 5v10a1.5 1.5 0 0 0 1.5 1.5H8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M12.5 6.5L16.5 10l-4 3.5M7.5 10h9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function HelpdeskIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+      <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8 8a2 2 0 1 1 2.8 1.8c-.6.3-.8.7-.8 1.4M10 14h.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function AnnouncementIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+      <path d="M3.5 8.5v3h3l5.5 3.5V5L6.5 8.5h-3z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M14.5 7.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
