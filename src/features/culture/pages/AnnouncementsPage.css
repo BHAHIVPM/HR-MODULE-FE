@@ -1,0 +1,125 @@
+.culture-page {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.culture-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.culture-header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary, #1e293b);
+  margin: 0;
+}
+
+.culture-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary, #64748b);
+}
+
+.culture-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.culture-filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.culture-filter-pills .filter-pill.active {
+  background: var(--color-primary, #2f5dd1);
+  color: var(--color-primary-contrast, #ffffff);
+}
+
+.culture-loading {
+  color: var(--text-secondary, #64748b);
+}
+
+.culture-empty-card {
+  background: var(--surface-card, #ffffff);
+  border: 1px solid var(--border-default, #e2e8f0);
+  border-radius: 12px;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--text-secondary, #64748b);
+}
+
+.culture-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 18px;
+}
+
+.culture-card {
+  background: var(--surface-card, #ffffff);
+  border: 1px solid var(--border-default, #e2e8f0);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.culture-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.culture-dept-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary, #64748b);
+  background: var(--surface-muted, #f1f5f9);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.culture-card-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary, #1e293b);
+}
+
+.culture-card-content {
+  margin: 0;
+  color: var(--text-secondary, #475569);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  flex: 1;
+  white-space: pre-wrap;
+}
+
+.culture-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle, #f1f5f9);
+  font-size: 0.82rem;
+  color: var(--text-muted, #64748b);
+}
+
+.badge-msg-GENERAL_NOTICE { background: #e0f2fe; color: #0369a1; }
+.badge-msg-POLICY_UPDATE { background: #fef3c7; color: #b45309; }
+.badge-msg-RECOGNITION { background: #dcfce7; color: #15803d; }
+.badge-msg-EVENT_CELEBRATION { background: #f3e8ff; color: #7e22ce; }
