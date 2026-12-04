@@ -15,6 +15,9 @@ import performanceReviewService from '../../performance/services/performanceRevi
 import roleService from '../../role-assignment/services/roleService';
 import employeeShiftService from '../../shift/services/employeeShiftService';
 import shiftService from '../../shift/services/shiftService';
+import jobRequisitionService from '../../recruitment/services/jobRequisitionService';
+import candidateService from '../../recruitment/services/candidateService';
+import expenseService from '../../expense/services/expenseService';
 import trainingService from '../../training/services/trainingService';
 import { DEFAULT_ROLE_CATEGORIES } from '../../../utils/roleCategoryUtils';
 
@@ -1104,6 +1107,248 @@ export const MODULE_REGISTRATIONS = {
     save: (payload) => menuService.add(payload),
   },
 
+  'job-requisition': {
+    key: 'job-requisition',
+    label: 'Job Requisition',
+    listPath: '/recruitment',
+    listTab: 'jobs',
+    listTitle: 'Recruitment',
+    pageTitle: 'Job Requisition Registration',
+    title: 'Create Job Requisition',
+    subtitle: 'Open a new job requisition for hiring.',
+    submitLabel: 'Save Job Requisition',
+    successMessage: 'Job requisition created successfully.',
+    fields: [
+      {
+        name: 'jobTitle',
+        label: 'Job Title',
+        type: 'text',
+        required: true,
+        placeholder: 'e.g. Senior Backend Engineer',
+      },
+      {
+        name: 'department',
+        label: 'Department',
+        type: 'text',
+        required: true,
+        placeholder: 'e.g. Engineering',
+      },
+      {
+        name: 'status',
+        label: 'Status',
+        type: 'select',
+        required: true,
+        defaultValue: 'OPEN',
+        options: [
+          { value: 'OPEN', label: 'OPEN' },
+          { value: 'ON_HOLD', label: 'ON_HOLD' },
+          { value: 'CLOSED', label: 'CLOSED' },
+        ],
+      },
+      {
+        name: 'createdBy',
+        label: 'Created By',
+        type: 'text',
+        placeholder: 'hr.lead@company.com',
+      },
+      {
+        name: 'description',
+        label: 'Job Description',
+        type: 'textarea',
+        rows: 3,
+        colSpan: 2,
+      },
+      {
+        name: 'requirements',
+        label: 'Requirements',
+        type: 'textarea',
+        rows: 3,
+        colSpan: 2,
+      },
+    ],
+    save: (payload) => jobRequisitionService.save(payload),
+  },
+
+  candidate: {
+    key: 'candidate',
+    label: 'Candidate',
+    listPath: '/recruitment',
+    listTab: 'candidates',
+    listTitle: 'Candidate Pipeline',
+    pageTitle: 'Candidate Registration',
+    title: 'Add Candidate Profile',
+    subtitle: 'Register a candidate for an open job requisition.',
+    submitLabel: 'Save Candidate',
+    successMessage: 'Candidate profile saved.',
+    lookups: ['jobs'],
+    fields: [
+      {
+        name: 'jobId',
+        label: 'Job Requisition',
+        type: 'select',
+        required: true,
+        placeholder: 'Select Job Requisition',
+        options: ({ jobs = [] }) =>
+          jobs.map((job) => ({
+            value: String(job.jobId),
+            label: `#${job.jobId} — ${job.jobTitle} (${job.department})`,
+          })),
+      },
+      {
+        name: 'fullName',
+        label: 'Full Name',
+        type: 'text',
+        required: true,
+        placeholder: 'e.g. Priya Sharma',
+      },
+      {
+        name: 'email',
+        label: 'Email',
+        type: 'email',
+        required: true,
+        placeholder: 'candidate@email.com',
+      },
+      {
+        name: 'phone',
+        label: 'Phone',
+        type: 'tel',
+        placeholder: '+91 9876543210',
+      },
+      {
+        name: 'resumeUrl',
+        label: 'Resume URL',
+        type: 'url',
+        placeholder: 'https://...',
+      },
+      {
+        name: 'stage',
+        label: 'Stage',
+        type: 'select',
+        required: true,
+        defaultValue: 'APPLIED',
+        options: [
+          { value: 'APPLIED', label: 'APPLIED' },
+          { value: 'SHORTLISTED', label: 'SHORTLISTED' },
+          { value: 'INTERVIEW', label: 'INTERVIEW' },
+          { value: 'OFFERED', label: 'OFFERED' },
+          { value: 'HIRED', label: 'HIRED' },
+          { value: 'REJECTED', label: 'REJECTED' },
+        ],
+      },
+      {
+        name: 'interviewDate',
+        label: 'Interview Date & Time',
+        type: 'datetime-local',
+        colSpan: 2,
+      },
+      {
+        name: 'notes',
+        label: 'Notes',
+        type: 'textarea',
+        rows: 3,
+        colSpan: 2,
+      },
+    ],
+    transform: (values) => ({
+      ...values,
+      jobId: toInt(values.jobId),
+      interviewDate: values.interviewDate || null,
+    }),
+    save: (payload) => candidateService.save(payload),
+  },
+
+  'expense-claim': {
+    key: 'expense-claim',
+    label: 'Expense Claim',
+    listPath: '/expenses',
+    listTitle: 'Expense Claims',
+    pageTitle: 'Expense Claim Submission',
+    title: 'Submit Expense Claim',
+    subtitle: 'Log a travel, meal, equipment, or transport reimbursement request.',
+    submitLabel: 'Submit Claim',
+    successMessage: 'Expense claim submitted.',
+    fields: [
+      {
+        name: 'employeeId',
+        label: 'Employee ID',
+        type: 'number',
+        required: true,
+        min: 1,
+        placeholder: 'Employee ID',
+      },
+      {
+        name: 'expenseType',
+        label: 'Expense Type',
+        type: 'select',
+        required: true,
+        defaultValue: 'TRAVEL',
+        options: [
+          { value: 'TRAVEL', label: 'TRAVEL' },
+          { value: 'MEAL', label: 'MEAL' },
+          { value: 'EQUIPMENT', label: 'EQUIPMENT' },
+          { value: 'TRANSPORT', label: 'TRANSPORT' },
+          { value: 'OTHER', label: 'OTHER' },
+        ],
+      },
+      {
+        name: 'amount',
+        label: 'Amount',
+        type: 'number',
+        required: true,
+        step: '0.01',
+        min: 0,
+        placeholder: '0.00',
+      },
+      {
+        name: 'currency',
+        label: 'Currency',
+        type: 'text',
+        required: true,
+        defaultValue: 'USD',
+        maxLength: 10,
+      },
+      {
+        name: 'receiptUrl',
+        label: 'Receipt URL',
+        type: 'url',
+        placeholder: 'https://...',
+      },
+      {
+        name: 'managerEmail',
+        label: 'Manager Email',
+        type: 'email',
+        placeholder: 'manager@company.com',
+      },
+      {
+        name: 'description',
+        label: 'Description',
+        type: 'textarea',
+        rows: 3,
+        colSpan: 2,
+      },
+      {
+        name: 'status',
+        label: 'Status',
+        type: 'select',
+        required: true,
+        defaultValue: 'PENDING',
+        colSpan: 2,
+        options: [
+          { value: 'PENDING', label: 'PENDING' },
+          { value: 'APPROVED', label: 'APPROVED' },
+          { value: 'REJECTED', label: 'REJECTED' },
+          { value: 'REIMBURSED', label: 'REIMBURSED' },
+        ],
+      },
+    ],
+    transform: (values) => ({
+      ...values,
+      employeeId: toInt(values.employeeId),
+      amount: toFloat(values.amount),
+    }),
+    save: (payload) => expenseService.submit(payload),
+  },
+
   'training-course': {
     key: 'training-course',
     label: 'Training Course',
@@ -1231,6 +1476,7 @@ export const REGISTRATION_LOOKUPS = {
   leaveTypes: () => leaveMasterService.findAll(),
   mainGroups: () => mainGroupService.getAll(),
   subGroups: () => subGroupService.getAll(),
+  jobs: () => jobRequisitionService.findAll(),
   courses: () => trainingService.findAllCourses(),
 };
 
@@ -1259,6 +1505,9 @@ export const REGISTRATION_ROUTES = {
   'main-group': '/registrations/main-group',
   'sub-group': '/registrations/sub-group',
   'menu-item': '/registrations/menu-item',
+  'job-requisition': '/registrations/job-requisition',
+  candidate: '/registrations/candidate',
+  'expense-claim': '/registrations/expense-claim',
   'training-course': '/registrations/training-course',
   'course-enrollment': '/registrations/course-enrollment',
 };
@@ -1288,6 +1537,10 @@ export const MODULE_ADD_PATHS = {
   '/menu-management?tab=mainGroups': REGISTRATION_ROUTES['main-group'],
   '/menu-management?tab=subGroups': REGISTRATION_ROUTES['sub-group'],
   '/menu-management?tab=menuItems': REGISTRATION_ROUTES['menu-item'],
+  '/recruitment': REGISTRATION_ROUTES['job-requisition'],
+  '/recruitment?tab=jobs': REGISTRATION_ROUTES['job-requisition'],
+  '/recruitment?tab=candidates': REGISTRATION_ROUTES.candidate,
+  '/expenses': REGISTRATION_ROUTES['expense-claim'],
   '/training': REGISTRATION_ROUTES['training-course'],
   '/training?tab=courses': REGISTRATION_ROUTES['training-course'],
   '/training?tab=enrollments': REGISTRATION_ROUTES['course-enrollment'],
