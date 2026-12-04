@@ -193,6 +193,8 @@ function DynamicForm({
                   required={field.required}
                   maxLength={field.maxLength}
                   minLength={field.minLength}
+                  step={field.step}
+                  min={field.min}
                 />
               )}
 

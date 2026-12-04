@@ -17,6 +17,7 @@ import employeeShiftService from '../../shift/services/employeeShiftService';
 import shiftService from '../../shift/services/shiftService';
 import jobRequisitionService from '../../recruitment/services/jobRequisitionService';
 import candidateService from '../../recruitment/services/candidateService';
+import expenseService from '../../expense/services/expenseService';
 import { DEFAULT_ROLE_CATEGORIES } from '../../../utils/roleCategoryUtils';
 
 /** Today's date in the yyyy-MM-dd format used by the date inputs. */
@@ -1254,6 +1255,98 @@ export const MODULE_REGISTRATIONS = {
     }),
     save: (payload) => candidateService.save(payload),
   },
+
+  'expense-claim': {
+    key: 'expense-claim',
+    label: 'Expense Claim',
+    listPath: '/expenses',
+    listTitle: 'Expense Claims',
+    pageTitle: 'Expense Claim Submission',
+    title: 'Submit Expense Claim',
+    subtitle: 'Log a travel, meal, equipment, or transport reimbursement request.',
+    submitLabel: 'Submit Claim',
+    successMessage: 'Expense claim submitted.',
+    fields: [
+      {
+        name: 'employeeId',
+        label: 'Employee ID',
+        type: 'number',
+        required: true,
+        min: 1,
+        placeholder: 'Employee ID',
+      },
+      {
+        name: 'expenseType',
+        label: 'Expense Type',
+        type: 'select',
+        required: true,
+        defaultValue: 'TRAVEL',
+        options: [
+          { value: 'TRAVEL', label: 'TRAVEL' },
+          { value: 'MEAL', label: 'MEAL' },
+          { value: 'EQUIPMENT', label: 'EQUIPMENT' },
+          { value: 'TRANSPORT', label: 'TRANSPORT' },
+          { value: 'OTHER', label: 'OTHER' },
+        ],
+      },
+      {
+        name: 'amount',
+        label: 'Amount',
+        type: 'number',
+        required: true,
+        step: '0.01',
+        min: 0,
+        placeholder: '0.00',
+      },
+      {
+        name: 'currency',
+        label: 'Currency',
+        type: 'text',
+        required: true,
+        defaultValue: 'USD',
+        maxLength: 10,
+      },
+      {
+        name: 'receiptUrl',
+        label: 'Receipt URL',
+        type: 'url',
+        placeholder: 'https://...',
+      },
+      {
+        name: 'managerEmail',
+        label: 'Manager Email',
+        type: 'email',
+        placeholder: 'manager@company.com',
+      },
+      {
+        name: 'description',
+        label: 'Description',
+        type: 'textarea',
+        rows: 3,
+        colSpan: 2,
+      },
+      {
+        name: 'status',
+        label: 'Status',
+        type: 'select',
+        required: true,
+        defaultValue: 'PENDING',
+        colSpan: 2,
+        options: [
+          { value: 'PENDING', label: 'PENDING' },
+          { value: 'APPROVED', label: 'APPROVED' },
+          { value: 'REJECTED', label: 'REJECTED' },
+          { value: 'REIMBURSED', label: 'REIMBURSED' },
+        ],
+      },
+    ],
+    transform: (values) => ({
+      ...values,
+      employeeId: toInt(values.employeeId),
+      amount: toFloat(values.amount),
+    }),
+    save: (payload) => expenseService.submit(payload),
+  },
 };
 
 /**
@@ -1296,6 +1389,7 @@ export const REGISTRATION_ROUTES = {
   'menu-item': '/registrations/menu-item',
   'job-requisition': '/registrations/job-requisition',
   candidate: '/registrations/candidate',
+  'expense-claim': '/registrations/expense-claim',
 };
 
 /**
@@ -1326,6 +1420,7 @@ export const MODULE_ADD_PATHS = {
   '/recruitment': REGISTRATION_ROUTES['job-requisition'],
   '/recruitment?tab=jobs': REGISTRATION_ROUTES['job-requisition'],
   '/recruitment?tab=candidates': REGISTRATION_ROUTES.candidate,
+  '/expenses': REGISTRATION_ROUTES['expense-claim'],
 };
 
 const normalizePath = (path) => {
