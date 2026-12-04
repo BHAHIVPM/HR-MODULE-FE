@@ -1,0 +1,67 @@
+.benefits-page {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.benefits-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.benefits-header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary, #1e293b);
+  margin: 0;
+}
+
+.benefits-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary, #64748b);
+}
+
+.benefits-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.benefits-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.benefits-select {
+  padding: 8px 12px;
+  border: 1px solid var(--border-default, #cbd5e1);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  background: var(--surface-card, #ffffff);
+  color: var(--text-primary, #1e293b);
+}
+
+.benefits-loading {
+  color: var(--text-secondary, #64748b);
+  padding: 16px 0;
+}
+
+.benefits-empty-cell {
+  text-align: center;
+  padding: 28px !important;
+  color: var(--text-secondary, #64748b);
+}
+
+.badge-benefit-ACTIVE { background: #dcfce7; color: #15803d; }
+.badge-benefit-PENDING { background: #fef3c7; color: #b45309; }
+.badge-benefit-CANCELLED { background: #fee2e2; color: #b91c1c; }

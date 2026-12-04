@@ -102,6 +102,12 @@ const NAV_ITEMS = [
     icon: TrainingIcon,
   },
   {
+    label: 'Benefits',
+    listPath: '/benefits',
+    formPath: '/registrations/benefit',
+    icon: BenefitIcon,
+  },
+  {
     label: 'Users',
     listPath: '/userData',
     formPath: '/registrations/user',
@@ -618,6 +624,7 @@ function getPageTitle(pathname) {
   if (pathname === '/recruitment') return 'Recruitment & Talent Pipeline';
   if (pathname === '/expenses') return 'Expense Claims & Reimbursements';
   if (pathname === '/training') return 'Training & Learning (LMS)';
+  if (pathname === '/benefits') return 'Employee Benefits & Perks';
   if (pathname === '/userData') return 'User Data Directory';
   if (pathname === '/role-assignment') return 'Role Management';
   if (pathname === '/clients') return 'Client Directory';
@@ -797,6 +804,14 @@ function TrainingIcon() {
     <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
       <path d="M2.5 7.5L10 4l7.5 3.5L10 11 2.5 7.5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
       <path d="M5.5 9.5v4c0 1.4 2 2.5 4.5 2.5s4.5-1.1 4.5-2.5v-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function BenefitIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+      <path d="M10 16.5s-6-3.7-6-8.2A3.5 3.5 0 0 1 10 6a3.5 3.5 0 0 1 6 2.3c0 4.5-6 8.2-6 8.2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
     </svg>
   );
 }
