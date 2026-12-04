@@ -20,6 +20,7 @@ import candidateService from '../../recruitment/services/candidateService';
 import expenseService from '../../expense/services/expenseService';
 import trainingService from '../../training/services/trainingService';
 import benefitService from '../../benefits/services/benefitService';
+import exitService from '../../exit/services/exitService';
 import { DEFAULT_ROLE_CATEGORIES } from '../../../utils/roleCategoryUtils';
 
 /** Today's date in the yyyy-MM-dd format used by the date inputs. */
@@ -1537,6 +1538,78 @@ export const MODULE_REGISTRATIONS = {
     }),
     save: (payload) => benefitService.enroll(payload),
   },
+
+  'exit-record': {
+    key: 'exit-record',
+    label: 'Resignation / Exit',
+    listPath: '/exit',
+    listTitle: 'Exit & Offboarding',
+    pageTitle: 'Resignation Submission',
+    title: 'Submit Employee Resignation',
+    subtitle: 'Initiate employee exit and clearance tracking.',
+    submitLabel: 'Submit Resignation',
+    successMessage: 'Resignation record submitted.',
+    fields: [
+      {
+        name: 'employeeId',
+        label: 'Employee ID',
+        type: 'number',
+        required: true,
+        min: 1,
+        placeholder: 'Employee ID',
+      },
+      {
+        name: 'employeeEmail',
+        label: 'Employee Email',
+        type: 'email',
+        placeholder: 'employee@company.com',
+      },
+      {
+        name: 'resignationDate',
+        label: 'Resignation Date',
+        type: 'date',
+        defaultValue: today(),
+      },
+      {
+        name: 'lastWorkingDay',
+        label: 'Last Working Day',
+        type: 'date',
+      },
+      {
+        name: 'clearanceDepartment',
+        label: 'Clearance Department',
+        type: 'text',
+        defaultValue: 'ALL',
+        maxLength: 50,
+      },
+      {
+        name: 'status',
+        label: 'Status',
+        type: 'select',
+        required: true,
+        defaultValue: 'SUBMITTED',
+        options: [
+          { value: 'SUBMITTED', label: 'SUBMITTED' },
+          { value: 'CLEARANCE_IN_PROGRESS', label: 'CLEARANCE_IN_PROGRESS' },
+          { value: 'SETTLEMENT_PENDING', label: 'SETTLEMENT_PENDING' },
+          { value: 'COMPLETED', label: 'COMPLETED' },
+        ],
+      },
+      {
+        name: 'reason',
+        label: 'Reason',
+        type: 'textarea',
+        rows: 3,
+        colSpan: 2,
+      },
+    ],
+    transform: (values) => ({
+      ...values,
+      employeeId: toInt(values.employeeId),
+      lastWorkingDay: values.lastWorkingDay || null,
+    }),
+    save: (payload) => exitService.submitResignation(payload),
+  },
 };
 
 /**
@@ -1584,6 +1657,7 @@ export const REGISTRATION_ROUTES = {
   'training-course': '/registrations/training-course',
   'course-enrollment': '/registrations/course-enrollment',
   benefit: '/registrations/benefit',
+  'exit-record': '/registrations/exit-record',
 };
 
 /**
@@ -1619,6 +1693,7 @@ export const MODULE_ADD_PATHS = {
   '/training?tab=courses': REGISTRATION_ROUTES['training-course'],
   '/training?tab=enrollments': REGISTRATION_ROUTES['course-enrollment'],
   '/benefits': REGISTRATION_ROUTES.benefit,
+  '/exit': REGISTRATION_ROUTES['exit-record'],
 };
 
 const normalizePath = (path) => {

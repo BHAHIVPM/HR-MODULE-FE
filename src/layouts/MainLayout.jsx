@@ -108,6 +108,12 @@ const NAV_ITEMS = [
     icon: BenefitIcon,
   },
   {
+    label: 'Exit & Offboarding',
+    listPath: '/exit',
+    formPath: '/registrations/exit-record',
+    icon: ExitIcon,
+  },
+  {
     label: 'Users',
     listPath: '/userData',
     formPath: '/registrations/user',
@@ -625,6 +631,7 @@ function getPageTitle(pathname) {
   if (pathname === '/expenses') return 'Expense Claims & Reimbursements';
   if (pathname === '/training') return 'Training & Learning (LMS)';
   if (pathname === '/benefits') return 'Employee Benefits & Perks';
+  if (pathname === '/exit') return 'Exit & Offboarding';
   if (pathname === '/userData') return 'User Data Directory';
   if (pathname === '/role-assignment') return 'Role Management';
   if (pathname === '/clients') return 'Client Directory';
@@ -812,6 +819,15 @@ function BenefitIcon() {
   return (
     <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
       <path d="M10 16.5s-6-3.7-6-8.2A3.5 3.5 0 0 1 10 6a3.5 3.5 0 0 1 6 2.3c0 4.5-6 8.2-6 8.2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ExitIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+      <path d="M8 3.5H4.5A1.5 1.5 0 0 0 3 5v10a1.5 1.5 0 0 0 1.5 1.5H8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M12.5 6.5L16.5 10l-4 3.5M7.5 10h9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
