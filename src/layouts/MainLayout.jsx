@@ -114,6 +114,12 @@ const NAV_ITEMS = [
     icon: ExitIcon,
   },
   {
+    label: 'HR Helpdesk',
+    listPath: '/helpdesk',
+    formPath: '/registrations/helpdesk-ticket',
+    icon: HelpdeskIcon,
+  },
+  {
     label: 'Users',
     listPath: '/userData',
     formPath: '/registrations/user',
@@ -632,6 +638,7 @@ function getPageTitle(pathname) {
   if (pathname === '/training') return 'Training & Learning (LMS)';
   if (pathname === '/benefits') return 'Employee Benefits & Perks';
   if (pathname === '/exit') return 'Exit & Offboarding';
+  if (pathname === '/helpdesk') return 'HR Helpdesk & Support';
   if (pathname === '/userData') return 'User Data Directory';
   if (pathname === '/role-assignment') return 'Role Management';
   if (pathname === '/clients') return 'Client Directory';
@@ -828,6 +835,15 @@ function ExitIcon() {
     <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
       <path d="M8 3.5H4.5A1.5 1.5 0 0 0 3 5v10a1.5 1.5 0 0 0 1.5 1.5H8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       <path d="M12.5 6.5L16.5 10l-4 3.5M7.5 10h9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function HelpdeskIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+      <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8 8a2 2 0 1 1 2.8 1.8c-.6.3-.8.7-.8 1.4M10 14h.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }

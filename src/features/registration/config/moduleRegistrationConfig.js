@@ -21,6 +21,7 @@ import expenseService from '../../expense/services/expenseService';
 import trainingService from '../../training/services/trainingService';
 import benefitService from '../../benefits/services/benefitService';
 import exitService from '../../exit/services/exitService';
+import helpdeskService from '../../helpdesk/services/helpdeskService';
 import { DEFAULT_ROLE_CATEGORIES } from '../../../utils/roleCategoryUtils';
 
 /** Today's date in the yyyy-MM-dd format used by the date inputs. */
@@ -1610,6 +1611,95 @@ export const MODULE_REGISTRATIONS = {
     }),
     save: (payload) => exitService.submitResignation(payload),
   },
+
+  'helpdesk-ticket': {
+    key: 'helpdesk-ticket',
+    label: 'Helpdesk Ticket',
+    listPath: '/helpdesk',
+    listTitle: 'HR Helpdesk',
+    pageTitle: 'Support Ticket Creation',
+    title: 'Raise Helpdesk Ticket',
+    subtitle: 'Submit an IT, Payroll, Facilities, or HR Policy support request.',
+    submitLabel: 'Create Ticket',
+    successMessage: 'Helpdesk ticket created.',
+    fields: [
+      {
+        name: 'employeeId',
+        label: 'Employee ID',
+        type: 'number',
+        required: true,
+        min: 1,
+        placeholder: 'Employee ID',
+      },
+      {
+        name: 'creatorEmail',
+        label: 'Creator Email',
+        type: 'email',
+        placeholder: 'employee@company.com',
+      },
+      {
+        name: 'category',
+        label: 'Category',
+        type: 'select',
+        required: true,
+        defaultValue: 'GENERAL',
+        options: [
+          { value: 'PAYROLL', label: 'PAYROLL' },
+          { value: 'IT_SUPPORT', label: 'IT_SUPPORT' },
+          { value: 'HR_POLICY', label: 'HR_POLICY' },
+          { value: 'FACILITIES', label: 'FACILITIES' },
+          { value: 'GENERAL', label: 'GENERAL' },
+        ],
+      },
+      {
+        name: 'priority',
+        label: 'Priority',
+        type: 'select',
+        required: true,
+        defaultValue: 'MEDIUM',
+        options: [
+          { value: 'LOW', label: 'LOW' },
+          { value: 'MEDIUM', label: 'MEDIUM' },
+          { value: 'HIGH', label: 'HIGH' },
+          { value: 'URGENT', label: 'URGENT' },
+        ],
+      },
+      {
+        name: 'subject',
+        label: 'Subject',
+        type: 'text',
+        required: true,
+        placeholder: 'Brief summary of the issue',
+        colSpan: 2,
+      },
+      {
+        name: 'description',
+        label: 'Description',
+        type: 'textarea',
+        rows: 3,
+        colSpan: 2,
+      },
+      {
+        name: 'status',
+        label: 'Status',
+        type: 'select',
+        required: true,
+        defaultValue: 'OPEN',
+        colSpan: 2,
+        options: [
+          { value: 'OPEN', label: 'OPEN' },
+          { value: 'IN_PROGRESS', label: 'IN_PROGRESS' },
+          { value: 'RESOLVED', label: 'RESOLVED' },
+          { value: 'CLOSED', label: 'CLOSED' },
+        ],
+      },
+    ],
+    transform: (values) => ({
+      ...values,
+      employeeId: toInt(values.employeeId),
+    }),
+    save: (payload) => helpdeskService.createTicket(payload),
+  },
 };
 
 /**
@@ -1658,6 +1748,7 @@ export const REGISTRATION_ROUTES = {
   'course-enrollment': '/registrations/course-enrollment',
   benefit: '/registrations/benefit',
   'exit-record': '/registrations/exit-record',
+  'helpdesk-ticket': '/registrations/helpdesk-ticket',
 };
 
 /**
@@ -1694,6 +1785,7 @@ export const MODULE_ADD_PATHS = {
   '/training?tab=enrollments': REGISTRATION_ROUTES['course-enrollment'],
   '/benefits': REGISTRATION_ROUTES.benefit,
   '/exit': REGISTRATION_ROUTES['exit-record'],
+  '/helpdesk': REGISTRATION_ROUTES['helpdesk-ticket'],
 };
 
 const normalizePath = (path) => {
